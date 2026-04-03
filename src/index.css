@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-orange: #ff6b00;
+}
+
+:root {
+  --color-bg-white: #ffffff;
+  --color-bg-secondary: #1f2937;
+  --color-text-dark: #111827;
+  --color-text-light: #ffffff;
+  --color-primary: #f97316;
+  --color-primary-hover: #ea580c;
+  --color-card: #1f2937;
+}
+
+.dark {
+  --color-bg-white: #ffffff;
+  --color-bg-secondary: #f5f6f8;
+  --color-text: #111827;
+  --color-primary: #f97316;
+  --color-primary-hover: #ea580c;
+  --color-card: #f9fafb;
+}
