@@ -15,13 +15,11 @@ export const ThemeProvider = ({ children }) => {
     // apply class + save
     useEffect(() => {
         if (isDark) {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-        } else {
-
-
             document.documentElement.classList.add("dark");
             localStorage.setItem("theme", "dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
         }
     }, [isDark]);
 

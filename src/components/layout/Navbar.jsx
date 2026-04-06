@@ -41,13 +41,13 @@ const Navbar = () => {
   };
 
   return (
-    <motion.div variants={navVariant} initial="hidden" animate="visible">
+    <motion.div variants={navVariant} initial="hidden" animate="visible" >
       <AppBar
         position="sticky"
         sx={{
           background: isDark
-            ? "var(--color-bg-secondary)"
-            : "var(--color-bg-white)",
+            ? "var(--bg-primary)"
+            : "var(--bg-primary)",
           color: "var(--color-text)",
           backdropFilter: "blur(10px)",
           boxShadow: "0 4px 20px rgba(0,0,0,0.3)"
@@ -106,6 +106,7 @@ const Navbar = () => {
                       ?.scrollIntoView({ behavior: "smooth" })
                   }
                   sx={{
+                    color: `${isDark ? "var(--text-primary)" : "var(--text-primary)"}`,
                     position: "relative",
                     "&:hover": {
                       transform: "translateY(-2px)",
@@ -123,7 +124,9 @@ const Navbar = () => {
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
 
             <motion.div whileHover={{ scale: 1.05 }}>
-              <Button color="inherit" component={Link} to="/login">
+              <Button color="inherit" component={Link} to="/login" sx={{
+                color: `${isDark ? "var(--text-primary)" : "var(--text-primary)"}`,
+              }}>
                 Login
               </Button>
             </motion.div>
@@ -135,7 +138,7 @@ const Navbar = () => {
               <Button
                 variant="contained"
                 sx={{
-                  background: "#f97316",
+                  background: "#165ef9ff",
                   color: "black",
                   fontWeight: "bold",
                   "&:hover": {
@@ -166,7 +169,10 @@ const Navbar = () => {
                     }}
                   />
                 ) : (
-                  <CiDark style={{ fontSize: "26px" }} />
+                  <CiDark style={{
+                    fontSize: "26px", background: "#050e38ff",
+                    borderRadius: "50%", padding: "4px", color: "white"
+                  }} />
                 )}
               </motion.div>
             </IconButton>

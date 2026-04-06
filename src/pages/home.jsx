@@ -47,7 +47,7 @@ const Home = () => {
   ));
 
   return (
-    <Box>
+    <Box >
 
       {/* <Box
         sx={{

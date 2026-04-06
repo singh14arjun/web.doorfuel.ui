@@ -54,7 +54,16 @@ const ReviewByDriver = () => {
         1024: { items: 3 },
     };
     return (
-        <div className={`${isDark ? "bg-[var(--color-bg-secondary)]" : "bg-[var(--color-bg-white)]"} py-10 ${isDark ? "text-black" : "text-white"} px-6 md:px-20 lg:px-40`}>
+        <div
+            style={{
+                background: isDark
+                    ? "var(--bg-primary)"
+                    : "var(--bg-secondary)",
+                color: isDark
+                    ? "var(--color-text-light)"
+                    : "var(--color-text-dark)"
+            }}
+            className={` py-10 ${isDark ? "text-black" : "text-white"} px-6 md:px-20 lg:px-40`}>
             <div className="flex flex-col items-center justify-center pb-20">
                 <h1 className={`text-3xl font-bold ${isDark ? "text-white" : "text-black"}`}>Loved By <span className="text-orange-500">Drivers</span></h1>
             </div>

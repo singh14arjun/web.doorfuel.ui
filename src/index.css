@@ -4,21 +4,136 @@
   --color-neon-orange: #ff6b00;
 }
 
+
+
+/* =========================
+   ROOT VARIABLES (DEFAULT = LIGHT)
+========================= */
 :root {
-  --color-bg-white: #ffffff;
-  --color-bg-secondary: #1f2937;
-  --color-text-dark: #111827;
-  --color-text-light: #ffffff;
-  --color-primary: #f97316;
-  --color-primary-hover: #ea580c;
-  --color-card: #1f2937;
+  /* Backgrounds */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f7fa;
+  --bg-card: #ffffff;
+
+  /* Text */
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+
+  /* Accent Colors */
+  --color-primary: #2563eb;
+  /* blue */
+  --color-secondary: #7c3aed;
+  /* purple */
+  --color-accent: #06b6d4;
+  /* cyan */
+
+  /* Borders & Shadow */
+  --border-color: #e5e7eb;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* =========================
+   DARK THEME
+========================= */
 .dark {
-  --color-bg-white: #ffffff;
-  --color-bg-secondary: #f5f6f8;
-  --color-text: #111827;
-  --color-primary: #f97316;
-  --color-primary-hover: #ea580c;
-  --color-card: #f9fafb;
+  /* Backgrounds */
+  --bg-primary: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+  --bg-secondary: rgba(30, 41, 59, 0.7);
+  --bg-card: rgba(30, 41, 59, 0.8);
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5f5;
+  --text-muted: #94a3b8;
+
+  /* Accent Colors */
+  --color-primary: #3b82f6;
+  --color-secondary: #a78bfa;
+  --color-accent: #22d3ee;
+
+  /* Borders & Shadow */
+  --border-color: rgba(148, 163, 184, 0.2);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Poppins", sans-serif;
+  transition: all 0.3s ease;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--color-primary);
+}
+
+/* =========================
+   TEXT
+========================= */
+p {
+  color: var(--text-secondary);
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+select {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* =========================
+   LINKS
+========================= */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }

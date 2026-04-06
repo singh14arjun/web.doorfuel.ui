@@ -51,9 +51,9 @@ const Hero = () => {
     return (
         <div
             style={{
-                backgroundColor: isDark
-                    ? "var(--color-bg-secondary)"
-                    : "var(--color-bg-white)",
+                background: isDark
+                    ? "var(--bg-primary)"
+                    : "var(--bg-secondary)",
                 color: isDark
                     ? "var(--color-text-light)"
                     : "var(--color-text-dark)"
@@ -63,7 +63,6 @@ const Hero = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
-                    {/* LEFT CONTENT */}
                     <motion.div
                         variants={container}
                         initial="hidden"
@@ -113,14 +112,17 @@ const Hero = () => {
 
                         <motion.div
                             variants={item}
-                            className="border-t border-white/20 pt-3 text-sm opacity-70"
+                            style={{
+                                color: isDark ? "var(--text-secondary)" : "var(--text-primary)"
+                            }}
+                            className={`border-t  pt-3 text-sm opacity-70`}
                         >
                             Trusted by 15,000+ nocturnal drivers
                         </motion.div>
 
                     </motion.div>
 
-                 
+
                     <motion.div
                         initial={{ opacity: 0, x: 80 }}
                         animate={{ opacity: 1, x: 0 }}

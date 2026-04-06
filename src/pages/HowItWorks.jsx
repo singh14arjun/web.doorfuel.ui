@@ -29,7 +29,16 @@ const HowItWorks = () => {
     ]
 
     return (
-        <div className={isDark ? "bg-[var(--color-bg-secondary)]" : "bg-[var(--color-bg-white)]"}>
+        <div
+            style={{
+                background: isDark
+                    ? "var(--bg-primary)"
+                    : "var(--bg-primary)",
+                color: isDark
+                    ? "var(--color-text-light)"
+                    : "var(--color-text-dark)"
+            }}
+        >
             <section className="mx-auto  gap-5 max-w-7xl items-center  px-6 py-20 lg:px-10 animate-fade-in delay-600">
                 <h3 className={`${isDark ? "text-white" : "text-black"} text-center text-3xl font-bold`}>
                     Seamless <span className="text-orange-500"> Integration</span>
@@ -38,7 +47,7 @@ const HowItWorks = () => {
                     Our high-tech platform ensures your fuel arrives safely without you
                     lifting a finger.
                 </p>
-                <div className="grid md:grid-cols-3 gap-10 ">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-10 ">
                     {data.map((item, index) => (
                         <div
                             key={index}

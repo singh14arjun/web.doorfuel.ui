@@ -9,11 +9,13 @@ import { IconButton } from "@mui/material";
 import { motion } from "framer-motion";
 import { FiFilter } from "react-icons/fi";
 import { addresses } from "../../data/address";
-import AliceCarousel from "react-alice-carousel";
+import AliceCarousel, { Link } from "react-alice-carousel";
 import "react-alice-carousel/lib/alice-carousel.css";
+import { BsFuelPump } from "react-icons/bs";
+import { useNavigate } from "react-router-dom";
 
 const UserDashboard = () => {
-    const { isDark } = useTheme();
+    const { isDark, toggleTheme } = useTheme();
 
     console.log(fuelStations);
     const handleToggle = () => {
@@ -37,13 +39,18 @@ const UserDashboard = () => {
     });
     ;
 
+    const navigate = useNavigate();
+    const handleBookFuel = (stationId) => {
+        console.log(stationId);
+        navigate(`/user/dashboard/booking/${stationId}`);
+    };
     return (
         <div
             className=" min-h-screen flex flex-col gap-5 animate-fade-in delay-1000 "
             style={{
-                backgroundColor: isDark
-                    ? "var(--color-bg-secondary)"
-                    : "var(--color-bg-white)",
+                background: isDark
+                    ? "var(--bg-primary)"
+                    : "var(--bg-primary)",
                 color: isDark ? "var(--color-text)" : "var(--color-text-dark)",
             }}
         >
@@ -82,7 +89,7 @@ const UserDashboard = () => {
                                     }}
                                 />
                             ) : (
-                                <CiDark style={{ fontSize: "36px" }} />
+                                <CiDark style={{ fontSize: "36px", color: "white", background: "#155dfa", borderRadius: "50%", padding: "4px" }} />
                             )}
                         </motion.div>
                     </IconButton>
@@ -90,16 +97,19 @@ const UserDashboard = () => {
                 </div>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 px-5">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 px-5">
 
                 <div className="flex flex-col gap-2">
                     <h2 className="text-4xl font-semibold">Fuel Stations</h2>
-                    <p className="text-gray-500 text-lg">Find the nearest fuel stations</p>
+                    <p className="text-gray-500">Find the nearest fuel stations</p>
                 </div>
 
-                <Button variant="contained" color="primary" sx={{ height: "40px", gap: 1, fontSize: "14px", fontWeight: "bold" }}>
-                    <BiCurrentLocation size={25} /> Set Current Location
-                </Button>
+                <div className="md:flex hidden justify-center items-center">
+
+                    <Button variant="contained" color="primary" sx={{ height: "40px", gap: 1, fontSize: "14px", fontWeight: "bold", display: "flex", justifyContent: "center", alignItems: "center" }}>
+                        <BiCurrentLocation size={25} /> Set Current Location
+                    </Button>
+                </div>
 
 
             </div>
@@ -107,13 +117,12 @@ const UserDashboard = () => {
             <div className="flex flex-col md:flex-row justify-between gap-4 mb-6 px-5">
 
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap justify-start items-center gap-3">
 
-                    {/* Nearest */}
                     <button
                         onClick={() => setFilters(prev => ({ ...prev, sortBy: "nearest" }))}
                         className={`flex items-center gap-1 px-3 py-2 rounded  transition
-      ${filters.sortBy === "nearest"
+                                ${filters.sortBy === "nearest"
                                 ? "bg-blue-600 text-white border-blue-600"
                                 : "bg-blue-600 text-white border-gray-300 hover:bg-gray-100 hover:text-black"
                             }`}
@@ -121,11 +130,10 @@ const UserDashboard = () => {
                         <BiPin /> Nearest
                     </button>
 
-                    {/* Top Rated */}
                     <button
                         onClick={() => setFilters(prev => ({ ...prev, sortBy: "rating" }))}
                         className={`flex items-center gap-1 px-3 py-2 rounded  transition
-      ${filters.sortBy === "rating"
+                                    ${filters.sortBy === "rating"
                                 ? "bg-blue-600 text-white border-blue-600"
                                 : "bg-blue-600 text-white border-gray-300 hover:bg-gray-100 hover:text-black"
                             }`}
@@ -133,13 +141,12 @@ const UserDashboard = () => {
                         <BiStar /> Top Rated
                     </button>
 
-                    {/* Open Now */}
                     <button
                         onClick={() =>
                             setFilters(prev => ({ ...prev, openNow: !prev.openNow }))
                         }
                         className={`flex items-center gap-1 px-3 py-2 rounded  transition
-      ${filters.openNow
+                                    ${filters.openNow
                                 ? "bg-green-600 text-white border-green-600"
                                 : "bg-blue-600 text-white border-gray-300 hover:bg-gray-100 hover:text-black"
                             }`}
@@ -147,7 +154,6 @@ const UserDashboard = () => {
                         <BiTime /> Open Now
                     </button>
 
-                    {/* Reset */}
                     {(filters.fuelType || filters.sortBy || filters.openNow) && (
                         <button
                             onClick={() =>
@@ -165,15 +171,15 @@ const UserDashboard = () => {
 
                 </div>
                 <div
-                    className={`w-fit flex items-center gap-2 p-2 rounded border ${isDark
-                        ? "bg-gray-800 text-white border-gray-600"
-                        : "bg-white text-black border-gray-300"
+                    className={`w-fit flex items-center gap-2 rounded ${isDark
+                        ? "bg-gray-800 text-white"
+                        : "bg-white text-black "
                         }`}>
 
                     <FiFilter size={20} />
 
                     <select
-                        className="outline-none bg-transparent text-white"
+                        className="bg-transparent text-white"
                         id="fuelType"
                         value={filters.fuelType}
                         onChange={(e) =>
@@ -191,7 +197,7 @@ const UserDashboard = () => {
 
 
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 px-5 min-h-screen">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-5 min-h-screen">
                 {fuelStations.map((station) => {
                     const address = addresses.find(
                         (addr) => addr.id === station.addressId
@@ -259,9 +265,23 @@ const UserDashboard = () => {
                                 </span>
                             </div>
 
-                            <button className={`mt-3 w-full bg-blue-500 text-white py-2 rounded transition cursor-pointer ${station?.isActive ? "cursor-pointer hover:bg-blue-600" : "bg-red-500/50 cursor-not-allowed"}`}>
-                                Book Fuel
-                            </button>
+                            <div className="flex justify-center w-full">
+                                {station?.isActive ? (
+                                    <button
+                                        onClick={() => handleBookFuel(station?.id)}
+                                        className="mt-3 w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition text-center block"
+                                    >
+                                        Book Fuel
+                                    </button>
+                                ) : (
+                                    <button
+                                        disabled
+                                        className="mt-3 w-full bg-red-500/50 text-white py-2 rounded cursor-not-allowed"
+                                    >
+                                        Not Available
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     );
                 })}

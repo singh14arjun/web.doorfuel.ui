@@ -1,8 +1,5 @@
 import {
-  BsCheckAll,
   BsFillFuelPumpFill,
-  BsMailbox,
-  BsPin,
 } from "react-icons/bs";
 import { CiMail } from "react-icons/ci";
 import { FaGlobeAsia } from "react-icons/fa";
@@ -13,84 +10,102 @@ import { useTheme } from "../../context/ThemeContext";
 
 const Footer = () => {
   const { isDark } = useTheme();
+
   return (
     <footer
       style={{
-        backgroundColor: isDark ? "var(--color-bg-secondary)" : "var(--color-bg-white)",
-        color: isDark ? "var(--color-white)" : "var(--color-black)",
+        background: isDark
+          ? "var(--bg-primary)"
+          : "var(--bg-primary)",
+
       }}
-      className="border-t border-white/5 py-16 text-slate-500"
+      className="border-t border-[var(--border-color)] py-16"
       id="footer"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid sm:grid-cols-4 mb-10">
-          <div className="flex flex-col gap-2">
+
+        <div className="grid sm:grid-cols-4 mb-10 gap-8">
+
+          <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2">
-              <span className="">
-                <BsFillFuelPumpFill className="bg-cyan-500 px-1 text-4xl rounded text-black" />
-              </span>
+              <BsFillFuelPumpFill className="bg-cyan-500 p-1 text-3xl rounded text-black" />
               <p className="font-bold text-lg">
                 Door<span className="text-cyan-500">Fuel</span>
               </p>
             </div>
-            <p>
+
+            <p className="text-[var(--text-secondary)]">
               Premium on-demand fueling <br />
               logistics for the modern era.
             </p>
-            <div className="flex flex-row gap-10">
-              <Link>
-                <FaGlobeAsia />
-              </Link>
-              <Link>
-                <MdOutlineAlternateEmail />
-              </Link>
-              <Link>
-                <MdOutlineMessage />
-              </Link>
+
+            <div className="flex gap-6 text-xl">
+              <Link className="hover:text-cyan-400"><FaGlobeAsia /></Link>
+              <Link className="hover:text-cyan-400"><MdOutlineAlternateEmail /></Link>
+              <Link className="hover:text-cyan-400"><MdOutlineMessage /></Link>
             </div>
           </div>
+
           <div>
-            <h1 className="text-2xl font-bold uppercase">Company</h1>
+            <h1 className="text-xl font-bold mb-3" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>
+              Company
+            </h1>
             <div className="flex flex-col gap-2">
-              <Link>About Us</Link>
-              <Link>Career </Link>
-              <Link>Saftey Protocol</Link>
-              <Link>Sustainability</Link>
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>About Us</Link>
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>Career</Link>
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>Safety Protocol</Link>
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>Sustainability</Link>
             </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <h1 className="text-2xl font-bold uppercase">Service</h1>
-            <Link>Private Delivery</Link>
-            <Link>Enterprise Fleet</Link>
-            <Link>Partner Network</Link>
-            <Link>Emergency Support</Link>
+
+          <div>
+            <h1 className="text-xl font-bold mb-3" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>
+              Service
+            </h1>
+            <div className="flex flex-col gap-2">
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>Private Delivery</Link>
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>Enterprise Fleet</Link>
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>Partner Network</Link>
+              <Link className="hover:text-cyan-400" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>Emergency Support</Link>
+            </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <h1 className="text-2xl font-bold uppercase">Contact</h1>
-            <div className="flex gap-2 items-center">
-              <CiMail className="bg-cyan-500 px-1 text-2xl rounded text-black" />
-              <p>hello@doorfuel.com</p>
-            </div>
-            <div className="flex gap-2 items-center">
-              <IoCall className="bg-cyan-500 px-1 text-2xl rounded text-black" />
-              <p>1234122344</p>
-            </div>
-            <div className="flex gap-2 items-center">
-              <IoLocationSharp className="bg-cyan-500 px-1 text-2xl rounded text-black" />
-              <p>Mohali Chandigarh</p>
+
+          <div>
+            <h1 className="text-xl font-bold mb-3" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>
+              Contact
+            </h1>
+
+            <div className="flex flex-col gap-3" style={{ color: isDark ? "var(--text-secondary)" : "var(--text-primary)" }}>
+              <div className="flex items-center gap-2">
+                <CiMail className="bg-cyan-500 p-1 text-xl rounded text-black" />
+                <p>hello@doorfuel.com</p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <IoCall className="bg-cyan-500 p-1 text-xl rounded text-black" />
+                <p>1234122344</p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <IoLocationSharp className="bg-cyan-500 p-1 text-xl rounded text-black" />
+                <p>Mohali Chandigarh</p>
+              </div>
             </div>
           </div>
         </div>
-        <div className="border-t-2 flex justify-between py-4">
-          <p>© {new Date().getFullYear()} DoorFuel Inc. Night Delivery Ops.</p>
+
+        <div className="border-t border-[var(--border-color)] flex justify-between py-4 text-[var(--text-muted)]">
+          <p>© {new Date().getFullYear()} DoorFuel Inc.</p>
+
           <div className="flex gap-4">
-            <p>Privacy</p>
-            <p>Privacy</p>
-            <p>Privacy</p>
+            <p className="hover:text-cyan-400 cursor-pointer">Privacy</p>
+            <p className="hover:text-cyan-400 cursor-pointer">Terms</p>
+            <p className="hover:text-cyan-400 cursor-pointer">Support</p>
           </div>
         </div>
       </div>
     </footer>
   );
 };
+
 export default Footer;

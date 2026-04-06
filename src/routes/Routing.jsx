@@ -13,7 +13,7 @@ const UserDashboard = lazy(() => import("../pages/customer/UserDashboard"));
 const Bookings = lazy(() => import("../pages/customer/Bookings"));
 const Wallet = lazy(() => import("../pages/customer/Wallet"));
 const Orders = lazy(() => import("../pages/customer/Orders"));
-
+const BookingPage = lazy(() => import("../pages/customer/BookingPage"));
 
 const Loading = () => (
   <div className="flex flex-col justify-center items-center h-screen bg-[#f0f4ff]">
@@ -46,19 +46,10 @@ const Loading = () => (
 
 const PageTransition = ({ children }) => {
   const location = useLocation();
-
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        transition={{ duration: 0.35 }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <div key={location.pathname} className="animate-page">
+      {children}
+    </div>
   );
 };
 
@@ -68,49 +59,62 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
+const AppRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <Suspense fallback={<Loading />}>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<Home />} />
+            <Route path="login" element={<Login />} />
+            <Route path="register" element={<Register />} />
+          </Route>
+
+          <Route
+            path="/user/dashboard"
+            element={
+              <ProtectedRoute>
+                <UserLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<PageTransition><UserDashboard /></PageTransition>} />
+            <Route path="stations" element={<PageTransition><FuelStations /></PageTransition>} />
+            <Route path="bookings" element={<PageTransition><Bookings /></PageTransition>} />
+            <Route path="orders" element={<PageTransition><Orders /></PageTransition>} />
+            <Route path="wallet" element={<PageTransition><Wallet /></PageTransition>} />
+            <Route path="booking/:id" element={<PageTransition><BookingPage /></PageTransition>} />
+          </Route>
+
+          <Route path="/admin/dashboard" element={
+            <ProtectedRoute>
+              <UserLayout />
+            </ProtectedRoute>
+          }>
+            <Route index element={<UserDashboard />} />
+            <Route path="stations" element={<FuelStations />} />
+          </Route>
+
+          <Route path="/fuel-station" element={<FuelStationLayout />}>
+            <Route index element={<FuelStationDashboard />} />
+            <Route path="stations" element={<FuelStations />} />
+          </Route>
+
+          <Route path="*" element={<div>Page Not Found</div>} />
+
+        </Routes>
+      </AnimatePresence>
+    </Suspense>
+  );
+};
+
 const Routing = () => {
   return (
     <BrowserRouter>
-      <Suspense fallback={<Loading />}>
-        <PageTransition>
-          <Routes>
-
-            <Route path="/" element={<MainLayout />}>
-              <Route index element={<Home />} />
-              <Route path="login" element={<Login />} />
-              <Route path="register" element={<Register />} />
-            </Route>
-
-            <Route
-              path="/user/dashboard"
-              element={
-                <ProtectedRoute>
-                  <UserLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<UserDashboard />} />
-              <Route path="stations" element={<FuelStations />} />
-              <Route path="bookings" element={<Bookings />} />
-              <Route path="orders" element={<Orders />} />
-              <Route path="wallet" element={<Wallet />} />
-            </Route>
-
-            <Route path="/admin/dashboard" element={<UserLayout />}>
-              <Route index element={<UserDashboard />} />
-              <Route path="stations" element={<FuelStations />} />
-            </Route>
-
-            <Route path="/fuel-station" element={<FuelStationLayout />}>
-              <Route index element={<FuelStationDashboard />} />
-              <Route path="stations" element={<FuelStations />} />
-            </Route>
-
-            <Route path="*" element={<div>Page Not Found</div>} />
-
-          </Routes>
-        </PageTransition>
-      </Suspense>
+      <AppRoutes />
     </BrowserRouter>
   );
 };

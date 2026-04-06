@@ -67,10 +67,10 @@ const Login = () => {
 
   const items = [
     <div className="w-full h-[80vh]" data-value={1}>
-      <img src={jio} className="w-full h-full object-cover opacity-40" />
+      <img src={jio} className="w-full h-full object-cover opacity-40 " />
     </div>,
     <div className="w-full h-[80vh]" data-value={2}>
-      <img src={hp} className="w-full h-full object-cover opacity-40" />
+      <img src={hp} className="w-full h-full object-cover opacity-40 " />
     </div>,
     <div className="w-full h-[80vh]" data-value={3}>
       <img src={indianoil} className="w-full h-full object-cover opacity-40" />
@@ -80,15 +80,14 @@ const Login = () => {
   return (
     <div
       style={{
-        backgroundColor: isDark ? "var(--color-bg-secondary)" : undefined,
+        background: isDark ? "var(--bg-primary)" : "var(--bg-secondary)",
         color: isDark ? "var(--color-text)" : "var(--color-text-light)"
       }}
-      className={`hidden md:flex flex-col gap-10 p-10 justify-center 
-    ${!isDark ? "bg-gradient-to-tr from-black via-gray-900 to-black" : ""}
+      className={` gap-10 justify-center 
   `}
     >
-      <div className="grid md:grid-cols-2 min-h-screen p-6 md:p-20">
-        <div className="relative w-full h-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 min-h-screen p-5 md:p-10 lg:p-20">
+        <div className="relative w-full h-full hidden md:block">
 
           <AliceCarousel
             mouseTracking
@@ -106,21 +105,18 @@ const Login = () => {
           <div className="absolute inset-0 flex flex-col gap-6 justify-center px-10 z-10 max-w-xl">
 
             <div className="flex items-center gap-2">
-              <BsFillFuelPumpFill className="bg-orange-500 p-2 text-5xl rounded text-black shadow-[0_0_20px_#f97316]" />
-              <p className="font-bold text-2xl text-orange-400">DoorFuel</p>
+              <BsFillFuelPumpFill className="bg-blue-500 p-2 text-5xl rounded text-black shadow-[0_0_20px_#f97316]" />
+              <p className="font-bold text-2xl text-blue-400">DoorFuel</p>
             </div>
 
             <div className="text-4xl md:text-5xl font-bold leading-tight">
               THE FUTURE OF ENERGY{" "}
-              <span className="text-orange-400 drop-shadow-[0_0_10px_#f97316]">
+              <span className="text-blue-400 drop-shadow-[0_0_10px_#f97316]">
                 DELIVERED.
               </span>
             </div>
 
-            <div className="max-w-md font-semibold" style={{
-
-              color: isDark ? "var(--color-text-dark)" : "var(--color-text-light)"
-            }}>
+            <div className="max-w-md font-semibold">
               High-performance refueling infrastructure at your fingertips.
               Seamless doorstep delivery for modern fleets and individuals.
             </div>
@@ -132,15 +128,15 @@ const Login = () => {
           <div
             style={{
               backgroundColor: isDark
-                ? "var(--color-bg-secondary)"
+                ? "var(--bg-secondary)"
                 : "transparent",
-              color: isDark ? "var(--color-text)" : "var(--color-text-light)",
+
             }}
-            className="w-full max-w-md p-8  border border-orange-500/40 rounded-xl shadow-[0_0_25px_#f97316]"
+            className="w-full max-w-md p-8  border-2 border-blue-500/40 rounded-xl "
           >
             <div className="flex items-center gap-2 mb-6">
-              <BsFillFuelPumpDieselFill className="text-3xl text-orange-400" />
-              <span className="text-xl font-bold text-orange-400">
+              <BsFillFuelPumpDieselFill className="text-3xl text-blue-500" />
+              <span className="text-xl font-bold text-blue-500">
                 DoorFuel
               </span>
             </div>
@@ -149,7 +145,7 @@ const Login = () => {
               <h1 className="text-2xl font-bold">Sign In</h1>
               <p
                 style={{
-                  color: isDark ? "var(--color-text)" : "#ffffff/10",
+                  color: isDark ? "var(--text-primary)" : "var(--text-primary)",
                 }}
               >
                 Secure access to your refueling dashboard.
@@ -169,7 +165,7 @@ const Login = () => {
                 handleBlur,
                 handleSubmit,
               }) => (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5 " style={{ color: isDark ? "var(--text-primary)" : "var(--text-primary)" }}>
 
                   <div className="flex flex-col">
                     <label className="text-sm mb-1">Email</label>
@@ -259,7 +255,7 @@ const Login = () => {
 
                   <button
                     type="submit"
-                    className="w-full py-2 rounded-md bg-orange-500 text-black font-semibold hover:bg-orange-600 transition-all cursor-pointer"
+                    className="w-full py-2 rounded-md bg-blue-500 text-black font-semibold hover:bg-blue-600 transition-all cursor-pointer"
                   >
                     Sign In
                   </button>
@@ -271,15 +267,15 @@ const Login = () => {
               <span
                 className="text-center mt-4 block"
                 style={{
-                  color: isDark ? "var(--color-text)" : "#ffffff/10",
+                  color: isDark ? "var(--text-primary)" : "var(--text-primary)",
                 }}
               >
                 Don't have an account?{" "}
                 <Link
                   to="/register"
-                  className="text-orange-500 font-medium hover:underline"
+                  className=" font-medium hover:underline"
                 >
-                  Sign Up
+                  <span className="text-blue-500">Sign Up</span>
                 </Link>
               </span>
             </div>

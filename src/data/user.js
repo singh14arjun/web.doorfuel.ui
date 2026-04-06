@@ -98,6 +98,16 @@ export const users = [
         "role": "admin",
         "addressId": "ADDR010",
         "image": "https://randomuser.me/api/portraits/women/10.jpg"
+    },
+    {
+        "id": 11,
+        "name": "Kavita Singh",
+        "email": "demo@gmail.com",
+        "password": "Demo123",
+        "phone": "9876543219",
+        "role": "admin",
+        "addressId": "ADDR010",
+        "image": "https://randomuser.me/api/portraits/women/10.jpg"
     }
 ]
 
