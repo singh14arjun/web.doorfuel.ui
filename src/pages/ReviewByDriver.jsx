@@ -40,7 +40,7 @@ const ReviewByDriver = () => {
         },
         {
             name: "Mike Brown",
-            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+            image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=81",
             post: "Driver",
             rating: 1,
             star: "★☆☆☆☆",
@@ -64,17 +64,17 @@ const ReviewByDriver = () => {
                     : "var(--color-text-dark)"
             }}
             className={` py-10 ${isDark ? "text-black" : "text-white"} px-6 md:px-20 lg:px-40`}>
-            <div className="flex flex-col items-center justify-center pb-20">
+            <div className="flex flex-col items-center justify-center pb-10">
                 <h1 className={`text-3xl font-bold ${isDark ? "text-white" : "text-black"}`}>Loved By <span className="text-orange-500">Drivers</span></h1>
             </div>
             <AliceCarousel
                 responsive={responsive}
                 items={data.map((item, index) => (
-                    <Box key={index} sx={{ px: 1 }}>
+                    <Box key={index} sx={{ px: 2, my: 2 }}>
                         <Card
                             sx={{
                                 borderRadius: 3,
-                                p: 2,
+                                p: 1,
                                 height: "100%",
                                 background: isDark ? "#1b1b24" : "#f3f4f6",
                                 color: isDark ? "white" : "black",

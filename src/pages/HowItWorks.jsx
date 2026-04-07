@@ -43,7 +43,7 @@ const HowItWorks = () => {
                 <h3 className={`${isDark ? "text-white" : "text-black"} text-center text-3xl font-bold`}>
                     Seamless <span className="text-orange-500"> Integration</span>
                 </h3>
-                <p className={`${isDark ? "text-white" : "text-black"} text-center py-5 font-semibold text-xl`}>
+                <p className={`${isDark ? "text-white" : "text-black"} text-center pb-10 pt-5 font-semibold text-xl`}>
                     Our high-tech platform ensures your fuel arrives safely without you
                     lifting a finger.
                 </p>

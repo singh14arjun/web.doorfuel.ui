@@ -213,117 +213,112 @@ export const fuelStations = [
 
 export const fuelPrices = [
     {
-        "id": "PRICE001",
-        "fuelStationId": "FS001",
-        "fuelType": "Petrol",
-        "pricePerLitre": 96.25,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T08:00:00Z"
+        id: "PRICE001",
+        fuelStationId: "FS001",
+        fuelType: "Petrol",
+        pricePerLitre: 96.25,
+        currency: "INR",
+        lastUpdated: "2026-04-01T08:00:00Z"
     },
     {
-        "id": "PRICE002",
-        "fuelStationId": "FS001",
-        "fuelType": "Diesel",
-        "pricePerLitre": 89.10,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T08:00:00Z"
+        id: "PRICE002",
+        fuelStationId: "FS001",
+        fuelType: "Diesel",
+        pricePerLitre: 89.10,
+        currency: "INR",
+        lastUpdated: "2026-04-01T08:00:00Z"
     },
-    {
-        "id": "PRICE003",
-        "fuelStationId": "FS002",
-        "fuelType": "Petrol",
-        "pricePerLitre": 97.80,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T09:00:00Z"
-    },
-    {
-        "id": "PRICE004",
-        "fuelStationId": "FS002",
-        "fuelType": "Diesel",
-        "pricePerLitre": 90.50,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T09:00:00Z"
-    },
-    {
-        "id": "PRICE005",
-        "fuelStationId": "FS002",
-        "fuelType": "CNG",
-        "pricePerLitre": 75.00,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T09:00:00Z"
-    },
-    {
-        "id": "PRICE006",
-        "fuelStationId": "FS003",
-        "fuelType": "Petrol",
-        "pricePerLitre": 95.90,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T07:30:00Z"
-    },
-    {
-        "id": "PRICE007",
-        "fuelStationId": "FS003",
-        "fuelType": "Diesel",
-        "pricePerLitre": 88.70,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T07:30:00Z"
-    },
-    {
-        "id": "PRICE008",
-        "fuelStationId": "FS006",
-        "fuelType": "CNG",
-        "pricePerLitre": 74.50,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T10:00:00Z"
-    },
-    {
-        "id": "PRICE009",
-        "fuelStationId": "FS008",
-        "fuelType": "Petrol",
-        "pricePerLitre": 98.10,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T06:00:00Z"
-    },
-    {
-        "id": "PRICE010",
-        "fuelStationId": "FS010",
-        "fuelType": "Diesel",
-        "pricePerLitre": 89.50,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T11:00:00Z"
-    }
-    ,
-    {
-        "id": "PRICE010",
-        "fuelStationId": "FS010",
-        "fuelType": "Diesel",
-        "pricePerLitre": 89.50,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T11:00:00Z"
-    },
-    {
-        "id": "PRICE011",
-        "fuelStationId": "FS010",
-        "fuelType": "Petrol",
-        "pricePerLitre": 97.20,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T11:00:00Z"
-    },
-    {
-        "id": "PRICE012",
-        "fuelStationId": "FS010",
-        "fuelType": "Premium Petrol",
-        "pricePerLitre": 101.80,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T11:00:00Z"
-    },
-    {
-        "id": "PRICE013",
-        "fuelStationId": "FS010",
-        "fuelType": "CNG",
-        "pricePerLitre": 75.50,
-        "currency": "INR",
-        "lastUpdated": "2026-04-01T11:00:00Z"
-    }
 
-]
+    {
+        id: "PRICE003",
+        fuelStationId: "FS002",
+        fuelType: "Petrol",
+        pricePerLitre: 97.80,
+        currency: "INR",
+        lastUpdated: "2026-04-01T09:00:00Z"
+    },
+    {
+        id: "PRICE004",
+        fuelStationId: "FS002",
+        fuelType: "Diesel",
+        pricePerLitre: 90.50,
+        currency: "INR",
+        lastUpdated: "2026-04-01T09:00:00Z"
+    },
+    {
+        id: "PRICE005",
+        fuelStationId: "FS002",
+        fuelType: "CNG",
+        pricePerLitre: 75.00,
+        currency: "INR",
+        lastUpdated: "2026-04-01T09:00:00Z"
+    },
+
+    {
+        id: "PRICE006",
+        fuelStationId: "FS003",
+        fuelType: "Petrol",
+        pricePerLitre: 95.90,
+        currency: "INR",
+        lastUpdated: "2026-04-01T07:30:00Z"
+    },
+    {
+        id: "PRICE007",
+        fuelStationId: "FS003",
+        fuelType: "Diesel",
+        pricePerLitre: 88.70,
+        currency: "INR",
+        lastUpdated: "2026-04-01T07:30:00Z"
+    },
+
+    {
+        id: "PRICE008",
+        fuelStationId: "FS006",
+        fuelType: "CNG",
+        pricePerLitre: 74.50,
+        currency: "INR",
+        lastUpdated: "2026-04-01T10:00:00Z"
+    },
+
+    {
+        id: "PRICE009",
+        fuelStationId: "FS008",
+        fuelType: "Petrol",
+        pricePerLitre: 98.10,
+        currency: "INR",
+        lastUpdated: "2026-04-01T06:00:00Z"
+    },
+
+    {
+        id: "PRICE010",
+        fuelStationId: "FS010",
+        fuelType: "Diesel",
+        pricePerLitre: 89.50,
+        currency: "INR",
+        lastUpdated: "2026-04-01T11:00:00Z"
+    },
+    {
+        id: "PRICE011",
+        fuelStationId: "FS010",
+        fuelType: "Petrol",
+        pricePerLitre: 97.20,
+        currency: "INR",
+        lastUpdated: "2026-04-01T11:00:00Z"
+    },
+    {
+        id: "PRICE012",
+        fuelStationId: "FS010",
+        fuelType: "Premium Petrol",
+        pricePerLitre: 101.80,
+        currency: "INR",
+        lastUpdated: "2026-04-01T11:00:00Z"
+    },
+    {
+        id: "PRICE013",
+        fuelStationId: "FS010",
+        fuelType: "CNG",
+        pricePerLitre: 75.50,
+        currency: "INR",
+        lastUpdated: "2026-04-01T11:00:00Z"
+    }
+];

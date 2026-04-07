@@ -27,7 +27,7 @@ const Loading = () => (
       />
     </div>
     <div className="flex gap-1.5 mt-5">
-      {[0, 1, 2].map((i) => (
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => (
         <div
           key={i}
           className="w-2 h-2 rounded-full bg-blue-500"

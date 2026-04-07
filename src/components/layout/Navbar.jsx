@@ -41,7 +41,7 @@ const Navbar = () => {
   };
 
   return (
-    <motion.div variants={navVariant} initial="hidden" animate="visible" >
+    <motion.div variants={navVariant} initial="hidden" animate="visible" className="sticky top-0 z-50" >
       <AppBar
         position="sticky"
         sx={{
