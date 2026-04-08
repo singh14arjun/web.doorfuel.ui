@@ -1,9 +1,11 @@
 import React from 'react'
 import { useParams } from 'react-router-dom'
 import { fuelPrices, fuelStations } from '../../data/fuelStation';
-import { FaLocationArrow } from "react-icons/fa6";
+import { FaLocationArrow, FaPlus } from "react-icons/fa6";
 import { useTheme } from "../../context/ThemeContext";
-import { BsFileMinus, BsPlus } from 'react-icons/bs';
+import { BsPlus } from 'react-icons/bs';
+import { TextField } from '@mui/material';
+import { FaMinus } from "react-icons/fa";
 
 const BookingPage = () => {
     const { isDark } = useTheme();
@@ -18,97 +20,189 @@ const BookingPage = () => {
     );
 
     const [selectedFuel, setSelectedFuel] = React.useState(null);
-    const [quantity, setQuantity] = React.useState(1);
+
+    // ✅ FIXED STATES
     const [fuelQuantities, setFuelQuantities] = React.useState({});
+    const [fuelPricesInput, setFuelPricesInput] = React.useState({});
+
     React.useEffect(() => {
         if (stationFuelPrices.length > 0) {
             setSelectedFuel(stationFuelPrices[0].fuelType);
         }
     }, [id]);
 
-
-    const selectedFuelData = stationFuelPrices.find(
-        (fuel) => fuel.fuelType === selectedFuel
-    );
-
     const totalPrice = stationFuelPrices.reduce((acc, fuel) => {
         const qty = fuelQuantities[fuel.fuelType] || 0;
         return acc + qty * fuel.pricePerLitre;
     }, 0);
 
-    const handleIncrease = (fuelType) => {
+
+    const handleQuantityChange = (fuelType, qty, pricePerLitre) => {
+        const quantity = Number(qty) || 0;
+
         setFuelQuantities((prev) => ({
             ...prev,
-            [fuelType]: (prev[fuelType] || 0) + 1
+            [fuelType]: quantity
+        }));
+
+        setFuelPricesInput((prev) => ({
+            ...prev,
+            [fuelType]: quantity * pricePerLitre
         }));
     };
 
-    const handleDecrease = (fuelType) => {
+    // ✅ Price → Quantity
+    const handlePriceChange = (fuelType, price, pricePerLitre) => {
+        const amount = Number(price) || 0;
+
+        setFuelPricesInput((prev) => ({
+            ...prev,
+            [fuelType]: amount
+        }));
+
         setFuelQuantities((prev) => ({
             ...prev,
-            [fuelType]: Math.max(0, (prev[fuelType] || 0) - 1)
+            [fuelType]: amount / pricePerLitre
         }));
     };
+
+    // ✅ Buttons Sync
+    const handleIncrease = (fuelType, pricePerLitre) => {
+        const newQty = (fuelQuantities[fuelType] || 0) + 1;
+        handleQuantityChange(fuelType, newQty, pricePerLitre);
+    };
+
+    const handleDecrease = (fuelType, pricePerLitre) => {
+        const newQty = Math.max(0, (fuelQuantities[fuelType] || 0) - 1);
+        handleQuantityChange(fuelType, newQty, pricePerLitre);
+    };
+
+    const bgColor = (fuelType) => {
+        if (fuelType === "Petrol") return "bg-amber-500/20";
+        if (fuelType === "Diesel") return "bg-blue-500/20";
+        if (fuelType === "CNG") return "bg-green-500/20";
+        if (fuelType === "LPG") return "bg-purple-500/20";
+        return "bg-gray-500/20";
+    };
+
+    const borderColor = (fuelType) => {
+        if (fuelType === "Petrol") return "border-amber-500";
+        if (fuelType === "Diesel") return "border-blue-500";
+        if (fuelType === "CNG") return "border-green-500";
+        if (fuelType === "LPG") return "border-purple-500";
+        return "border-gray-500";
+    };
+
     return (
         <>
-            <div className='grid grid-cols-12 gap-10 '>
+            <div className='grid grid-cols-12 gap-10 p-5 py-10'
+                style={{
+                    background: isDark ? "var(--bg-primary)" : "var(--bg-secondary)",
 
-                <div className='col-span-7'>
-                    <p>Energize Your Journey</p>
-                    <p>Select your fuel type and quantity.</p>
+                }}
+            >
+
+
+                <div className='col-span-7 p-5'>
+                    <p className='text-6xl font-semibold text-blue-500'>Energize Your Journey</p>
+                    <p className='text-gray-500 py-5'>
+                        Select your fuel type and quantity.
+                    </p>
 
                     <div className='mt-4'>
                         <p className='font-semibold mb-2'>Fuel Type</p>
+
                         <div className='flex gap-2'>
                             {stationFuelPrices.map((fuel) => {
                                 const qty = fuelQuantities[fuel.fuelType] || 0;
+                                const priceVal = fuelPricesInput[fuel.fuelType] || 0;
 
                                 return (
-                                    <div key={fuel.id} className='flex flex-col justify-between border p-3 rounded mb-3'>
+                                    <div
+                                        key={fuel.id}
+                                        className={`flex flex-col gap-4 justify-between border rounded p-3 
+                                        ${fuel.fuelType === selectedFuel ? "border-blue-500" : ""}
+                                        ${bgColor(fuel.fuelType)} ${borderColor(fuel.fuelType)}`}
+                                    >
 
                                         <div className='flex justify-between mb-2'>
                                             <span>{fuel.fuelType}</span>
                                             <span>₹{fuel.pricePerLitre}</span>
                                         </div>
+                                        <input
+                                            type='range'
+                                            min={0}
+                                            max={100}
+                                            value={qty}
+                                            onChange={(e) =>
+                                                handleQuantityChange(
+                                                    fuel.fuelType,
+                                                    e.target.value,
+                                                    fuel.pricePerLitre
+                                                )
+                                            }
+                                        />
 
-                                        <div className='flex items-center gap-4'>
-                                            <button
-                                                onClick={() => handleDecrease(fuel.fuelType)}
-                                                className='bg-gray-700 px-3 py-1 rounded text-white'
-                                            >
-                                                <BsFileMinus />
-                                            </button>
+                                        <TextField
+                                            type='number'
+                                            label="Litres"
+                                            value={qty}
+                                            onChange={(e) =>
+                                                handleQuantityChange(
+                                                    fuel.fuelType,
+                                                    e.target.value,
+                                                    fuel.pricePerLitre
+                                                )
+                                            }
+                                            fullWidth
+                                            className='mt-2'
+                                        />
 
-                                            <span className='text-lg'>{qty}</span>
+                                        <TextField
+                                            type='number'
+                                            label="Amount ₹"
+                                            value={priceVal}
+                                            onChange={(e) =>
+                                                handlePriceChange(
+                                                    fuel.fuelType,
+                                                    e.target.value,
+                                                    fuel.pricePerLitre
+                                                )
+                                            }
+                                            fullWidth
+                                            className='mt-2'
+                                        />
 
-                                            <button
-                                                onClick={() => handleIncrease(fuel.fuelType)}
-                                                className='bg-blue-600 px-3 py-1 rounded text-white'
-                                            >
-                                                <BsPlus />
-                                            </button>
+                                        <div className='flex items-center gap-4 mt-2'>
+
+                                            <FaMinus className='bg-red-500 text-white p-1 rounded-full text-2xl cursor-pointer' onClick={() => handleDecrease(fuel.fuelType, fuel.pricePerLitre)} />
+
+
+                                            <span className='text-lg'>{qty.toFixed(2)}</span>
+
+
+                                            <FaPlus className='bg-green-600 text-white p-1 rounded-full text-2xl cursor-pointer' onClick={() => handleIncrease(fuel.fuelType, fuel.pricePerLitre)} />
+
                                         </div>
+
                                     </div>
                                 );
                             })}
                         </div>
                     </div>
-
-
-
                 </div>
 
+                {/* RIGHT */}
                 <div className='p-5 col-span-5'>
                     <div className='px-10'>
-                        <div className='bg-[#091328] rounded border-t border-blue-500/40 overflow-hidden'>
 
+                        <div className='bg-[#091328] rounded border-t border-blue-500/40 overflow-hidden'>
                             <div className='relative w-full h-50'>
                                 <img
                                     className='h-full w-full object-cover'
                                     src='https://lh3.googleusercontent.com/aida-public/AB6AXuAPdAV0vtrPZxy1d8mFMnzgPgVMwrgGTYeJDQcPYUuyKrXOOuiUXc_t5M1OY0I6PSc69lLW8lxSPSzw9b9K6Bic5fYP7Zbev1yPp0i__uhPjRDqrswxwYzehU64cb5F3Eio5Lq5QEoOfq0Ab4fMrUV9phhaZ76QTl8OPI0sKQHAqH_1ug2lrkOSPk1I9lKidbxrlEJjZGVqFycuXtkfmv9T9CP5SSHgKW0VIw6oqHB-sERXlRW7tEN3J-qBzN3sLawwzsR9UwVQaOw'
                                     alt='fuel'
                                 />
-                                <div className='absolute inset-0 bg-gradient-to-t from-blue-900/80 via-blue-900/50 to-transparent'></div>
                             </div>
 
                             <div className='flex gap-2 p-3'>
@@ -118,56 +212,30 @@ const BookingPage = () => {
                                     <p className='text-sm'>{fuelStation?.name}</p>
                                 </div>
                             </div>
-
-                            <div className='flex justify-between px-3 pb-3'>
-                                <div>Estimated Arrival</div>
-                                <p>10-15 mins</p>
-                            </div>
                         </div>
 
-                        {/* ✅ BILLING */}
-                        <div className='bg-[#091328] flex flex-col gap-4 p-3 border-t border-blue-500/40'>
-
+                        {/* BILL */}
+                        <div className='bg-[#091328] flex flex-col gap-4 p-3 mt-3'>
                             {stationFuelPrices.map((fuel) => {
                                 const qty = fuelQuantities[fuel.fuelType] || 0;
-
                                 if (qty === 0) return null;
 
                                 const total = qty * fuel.pricePerLitre;
 
                                 return (
                                     <div key={fuel.id} className='flex justify-between'>
-                                        <div>
-                                            <p>{fuel.fuelType}</p>
-                                            <p className='text-sm'>
-                                                {qty} × ₹{fuel.pricePerLitre}
-                                            </p>
-                                        </div>
+                                        <p>{fuel.fuelType}</p>
                                         <p>₹{total.toFixed(2)}</p>
                                     </div>
                                 );
                             })}
 
-                            <div className='flex justify-between font-semibold text-lg'>
-                                <p>Total</p>
-                                <p>₹{totalPrice.toFixed(2)}</p>
+                            <div className='flex justify-between font-bold text-lg' >
+                                <p className='text-red-400'>Total</p>
+                                <p className='text-red-400'>₹{totalPrice.toFixed(2)}</p>
                             </div>
                         </div>
 
-                        <div className='bg-blue-100/10 p-2 rounded text-center font-semibold text-lg cursor-pointer hover:bg-blue-100/20 mt-3'>
-                            Select Payment Method
-                        </div>
-
-                        <div
-                            className={`bg-blue-600 p-2 rounded text-center font-semibold text-lg 
-                                       ${totalPrice === 0 ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-blue-700"} mt-2`}
-                        >
-                            Confirm Booking
-                        </div>
-
-                        <p className='text-sm mt-2'>
-                            By confirming, you agree to our terms.
-                        </p>
                     </div>
                 </div>
             </div>

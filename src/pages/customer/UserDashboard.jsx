@@ -23,15 +23,14 @@ const UserDashboard = () => {
         document.documentElement.classList.toggle("dark");
     };
 
+
+
+
+
+
     const [vehicle, setVehicle] = useState("");
 
-    const [fuelType, setFuelType] = useState("Petrol");
-    const fuelTypes = [
-        { id: 1, name: "Petrol" },
-        { id: 2, name: "Diesel" },
-        { id: 3, name: "CNG" },
-        { id: 4, name: "LPG" },
-    ];
+
     const [filters, setFilters] = useState({
         fuelType: "",
         sortBy: "",
@@ -40,6 +39,42 @@ const UserDashboard = () => {
     ;
 
     const navigate = useNavigate();
+
+    const filteredStations = fuelStations
+        .filter((station) => {
+
+            const searchText = vehicle.toLowerCase();
+
+            const address = addresses.find(
+                (addr) => addr.id === station.addressId
+            );
+
+            const matchesSearch =
+                station.name.toLowerCase().includes(searchText) ||
+                station.brand.toLowerCase().includes(searchText) ||
+                address?.city?.toLowerCase().includes(searchText);
+
+            const matchesFuel =
+                !filters.fuelType ||
+                station.fuelTypes.includes(filters.fuelType);
+
+            const matchesOpen =
+                !filters.openNow || station.isActive;
+
+            return matchesSearch && matchesFuel && matchesOpen;
+        })
+        .sort((a, b) => {
+            if (filters.sortBy === "rating") {
+                return b.rating - a.rating;
+            }
+
+            if (filters.sortBy === "nearest") {
+                return a.id - b.id;
+            }
+
+            return 0;
+        });
+
     const handleBookFuel = (stationId) => {
         console.log(stationId);
         navigate(`/user/dashboard/booking/${stationId}`);
@@ -197,8 +232,8 @@ const UserDashboard = () => {
 
 
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-5 min-h-screen">
-                {fuelStations.map((station) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 px-5">
+                {filteredStations.map((station) => {
                     const address = addresses.find(
                         (addr) => addr.id === station.addressId
                     );
