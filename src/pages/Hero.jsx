@@ -5,9 +5,11 @@ import { useTheme } from "../context/ThemeContext";
 import { motion } from "framer-motion";
 import image1 from "../assets/doorFuelImage.png";
 import image2 from "../assets/doorFuelImage2.png";
+import { useNavigate } from "react-router-dom";
 
-const Hero = () => {
+const Hero = ({ isUserLoggedIn }) => {
     const { isDark } = useTheme();
+    const navigate = useNavigate();
 
     const images = [
         { src: image1, alt: "Image 1" },
@@ -97,6 +99,7 @@ const Hero = () => {
                                 whileHover={{ scale: 1.05, y: -2 }}
                                 whileTap={{ scale: 0.95 }}
                                 className="bg-orange-500 text-black px-4 py-2 rounded font-semibold shadow-[0_0_10px_#f97316]"
+                                onClick={isUserLoggedIn ? () => navigate("/dashboard") : () => navigate("/login")}
                             >
                                 Order Fuel Now
                             </motion.button>

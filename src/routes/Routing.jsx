@@ -14,6 +14,8 @@ const Bookings = lazy(() => import("../pages/customer/Bookings"));
 const Wallet = lazy(() => import("../pages/customer/Wallet"));
 const Orders = lazy(() => import("../pages/customer/Orders"));
 const BookingPage = lazy(() => import("../pages/customer/BookingPage"));
+const SelectPayment = lazy(() => import("../pages/customer/SelectPayment"));
+const DeliveryAddress = lazy(() => import("../pages/customer/DeliveryAddress"));
 
 const Loading = () => (
   <div className="flex flex-col justify-center items-center h-screen bg-[#f0f4ff]">
@@ -86,7 +88,13 @@ const AppRoutes = () => {
             <Route path="bookings" element={<PageTransition><Bookings /></PageTransition>} />
             <Route path="orders" element={<PageTransition><Orders /></PageTransition>} />
             <Route path="wallet" element={<PageTransition><Wallet /></PageTransition>} />
-            <Route path="booking/:id" element={<PageTransition><BookingPage /></PageTransition>} />
+            <Route path="booking/:id" element={<PageTransition><BookingPage /></PageTransition>}>
+              {/* Step 1 → Address */}
+              <Route path="address" element={<PageTransition><DeliveryAddress /></PageTransition>} />
+
+              {/* Step 2 → Payment */}
+              <Route path="payment" element={<PageTransition><SelectPayment /></PageTransition>} />
+            </Route>
           </Route>
 
           <Route path="/admin/dashboard" element={

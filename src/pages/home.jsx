@@ -18,6 +18,7 @@ import { useTheme } from "../context/ThemeContext";
 import HowItWorks from "./HowItWorks";
 import ReviewByDriver from "./ReviewByDriver";
 import Hero from "./Hero";
+import { useState } from "react";
 
 const Home = () => {
   const { isDark } = useTheme();
@@ -27,6 +28,7 @@ const Home = () => {
     { src: image2, alt: "Image 2" }
   ];
 
+  const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const items = images.map((image, index) => (
     <Box
       key={index}
@@ -144,7 +146,7 @@ const Home = () => {
         </Container>
       </Box> */}
 
-      <Hero />
+      <Hero isUserLoggedIn={isUserLoggedIn} />
       <HowItWorks />
       <ReviewByDriver />
 
